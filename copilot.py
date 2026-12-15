@@ -1,6 +1,7 @@
 from evidence import threshold_evidence, missingness_evidence, drift_evidence
 from report import build_report
 from incident_data import load_bundle
+from investigate import investigate_per_finding
 
 REQUIRES = {
     "threshold": ["y_true", "scores", "old_threshold", "new_threshold"],
@@ -45,9 +46,9 @@ def run_investigation(bundle):
         "predicted_faults": [
             TOOL_TO_FAULT[t] for t, e in evidence.items() if e["flagged"]
         ],
+        "matches": investigate_per_finding(evidence),
         "report": build_report(bundle["incident_id"], evidence, not_run),
     }
-
 
 if __name__ == "__main__":
     for iid in ("INC-001", "INC-002"):

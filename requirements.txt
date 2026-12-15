@@ -1,3 +1,6 @@
 numpy
 scikit-learn
 sentence-transformers
+fastapi
+uvicorn
+google-genai
