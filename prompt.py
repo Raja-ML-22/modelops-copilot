@@ -7,6 +7,8 @@ RULES = [
     "Copy every number and decimal (such as 0.9, 0.5, or 4) exactly as written in the REPORT; never calculate or estimate new numbers.",
     "Report observations and possibilities using neutral wording such as 'consistent with' or 'one possible explanation'; never state or prove a cause.",
     "If no tool flagged an issue or any tool appears under NOT CHECKED, state that plainly and note what was not checked.",
+    "Do not mention similarity scores or similarity numbers.",
+    "Write at most 5 bullets, merging related points and putting the most important finding first.",
 ]
 
 
