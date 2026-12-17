@@ -27,6 +27,12 @@ def build_report(name, evidence, not_run=None):
         lines.append(
             "- No cause is suggested. This does not mean nothing is wrong: the tools only cover thresholds, missing values and drift."
         )
+        if evidence:
+            lines.append("")
+            lines.append("CHECKED AND NOT FLAGGED")
+            for tool, e in evidence.items():
+                lines.append(f"- {e['finding']} [evidence: {tool}]")
+
         lines += not_checked_lines(not_run)
         return "\n".join(lines)
 

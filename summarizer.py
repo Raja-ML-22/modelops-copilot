@@ -41,7 +41,28 @@ def summarize(report, ask, max_attempts=2):
         "attempts": max_attempts,
         "problems": problems,
     }
+def extract_section(report, header_start):
+    lines = report.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith(header_start):
+            section = []
+            for next_line in lines[i + 1 :]:
+                if not next_line.strip():
+                    break
+                section.append(next_line)
+            return section
+    return []
 
+
+def with_caveats(summary, report):
+    block = extract_section(report, "4. WHAT THIS EVIDENCE CANNOT SHOW")
+    if not block:
+        return summary
+    return (
+        summary.rstrip()
+        + "\n\nWHAT THIS EVIDENCE CANNOT SHOW (copied from the report)\n"
+        + "\n".join(block)
+    )
 
 def final_text(result, report):
     # the verified summary if there is one, otherwise your plain report
@@ -77,3 +98,5 @@ if __name__ == "__main__":
     print("final text is the plain report:", final_text(r, REPORT) == REPORT)
     r = summarize(REPORT, fake_raises)
     print("raises:", r["source"], r["attempts"], r["problems"])
+    print(extract_section(REPORT, "4. WHAT THIS EVIDENCE CANNOT SHOW"))
+    print(with_caveats(GOOD, REPORT))
